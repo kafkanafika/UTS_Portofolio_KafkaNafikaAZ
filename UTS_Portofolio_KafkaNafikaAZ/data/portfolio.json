@@ -1,0 +1,85 @@
+{
+    "profile": {
+        "name": "Kafka Nafika Azzahra",
+        "role": "Mahasiswa Informatika",
+        "bio": "Saya adalah mahasiswa Informatika yang memiliki ketertarikan pada dunia teknologi, desain, dan pengembangan website. Saya senang mempelajari hal-hal baru, mencoba ide kreatif, serta mengembangkan kemampuan dalam membuat website yang menarik, nyaman digunakan, dan bermanfaat.",
+        "email": "kafkanazza@gmail.com"
+    },
+    "skills": [
+        {
+            "category": "Frontend",
+            "items": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ]
+        },
+        {
+            "category": "Backend",
+            "items": [
+                "Python",
+                "Flask",
+                "MySQL"
+            ]
+        },
+        {
+            "category": "Tools",
+            "items": [
+                "GitHub",
+                "VS Code"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "id": 1,
+            "title": "Personal Portfolio Website",
+            "description": "Website portofolio pribadi menggunakan Python Flask dan JSON.",
+            "techStack": [
+                "HTML",
+                "CSS",
+                "Python",
+                "Flask"
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Aplikasi Cuaca",
+            "description": "Website untuk menampilkan informasi cuaca menggunakan Open-Meteo API.",
+            "techStack": [
+                "JavaScript",
+                "API",
+                "CSS"
+            ]
+        },
+        {
+            "id": 3,
+            "title": "API Data Menu",
+            "description": "Membuat API untuk mengelola data menu makanan, mulai dari nama menu, harga, kategori, hingga stok.",
+            "techStack": [
+                "Python",
+                "Flask",
+                "REST API",
+                "JSON"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Universitas Nahdlatul Ulama Yogyakarta",
+            "degree": "S1 Informatika",
+            "period": "2025 - Sekarang"
+        },
+        {
+            "institution": "SMKN 1 Tulung",
+            "degree": "Teknologi dan Jaringan",
+            "period": "2022 - 2025"
+        }
+    ],
+    "socials": [
+        {
+            "platform": "GitHub",
+            "url": "kafkanafika"
+        }
+    ]
+}

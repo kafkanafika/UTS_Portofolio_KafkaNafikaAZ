@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Projects | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8faff;
+            color: #465064;
+            line-height: 1.6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #d477a0;
+            margin-bottom: 3px;
+        }
+
+        .subtitle {
+            color: #7d8799;
+            margin-bottom: 8px;
+        }
+
+        .back {
+            color: #83a9d8;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .back:hover {
+            color: #d477a0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(70, 80, 100, 0.07);
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            color: #465064;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3ee;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #465064;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #83a9d8;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button, .button {
+            display: inline-block;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .save {
+            background: #d477a0;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .save:hover {
+            background: #c46690;
+        }
+
+        .edit {
+            background: #83a9d8;
+            color: white;
+        }
+
+        .delete {
+            background: #e58b9b;
+            color: white;
+        }
+
+        .cancel {
+            color: #7d8799;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+
+        .project {
+            border: 1px solid #e7ebf2;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .project h3 {
+            color: #d477a0;
+            margin-bottom: 8px;
+        }
+
+        .project p {
+            margin-bottom: 12px;
+            color: #626e82;
+        }
+
+        .tech {
+            color: #83a9d8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .message {
+            background: #edf6ff;
+            color: #465064;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #7d8799;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Kelola Projects</h1>
+        <p class="subtitle">
+            Tambah, edit, dan hapus project portofolio kamu.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Kembali ke Dashboard
+        </a>
+    </header>
+
+    <!-- NOTIFIKASI -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- FORM PROJECT -->
+    <div class="card">
+
+        <h2>
+            {% if edit_mode %}
+                Edit Project
+            {% else %}
+                Tambah Project Baru
+            {% endif %}
+        </h2>
+
+        <form
+            method="POST"
+            action="{% if edit_mode %}{{ url_for('edit_project', project_id=edit_project.id) }}{% else %}{{ url_for('add_project') }}{% endif %}"
+        >
+
+            <label for="title">Nama Project</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ edit_project.title if edit_mode else '' }}"
+                placeholder="Contoh: Website Portofolio"
+                required
+            >
+
+            <label for="description">Deskripsi Project</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Jelaskan tentang project yang dibuat..."
+                required
+            >{{ edit_project.description if edit_mode else '' }}</textarea>
+
+            <label for="techStack">Teknologi yang Digunakan</label>
+            <input
+                type="text"
+                id="techStack"
+                name="techStack"
+                value="{{ edit_project.techStack | join(', ') if edit_mode else '' }}"
+                placeholder="Contoh: HTML, CSS, Python, Flask"
+            >
+
+            <button type="submit" class="save">
+                {% if edit_mode %}
+                    Simpan Perubahan
+                {% else %}
+                    Tambahkan Project
+                {% endif %}
+            </button>
+
+            {% if edit_mode %}
+                <a href="{{ url_for('manage_projects') }}" class="cancel">
+                    Batal
+                </a>
+            {% endif %}
+
+        </form>
+    </div>
+
+    <!-- DAFTAR PROJECT -->
+    <div class="card">
+
+        <h2>Daftar Projects</h2>
+
+        {% if data.projects %}
+
+            {% for project in data.projects %}
+
+                <div class="project">
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="tech">
+                        Teknologi:
+                        {{ project.techStack | join(', ') }}
+                    </div>
+
+                    <div class="actions">
+
+                        <a
+                            href="{{ url_for('edit_project', project_id=project.id) }}"
+                            class="button edit"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_project', project_id=project.id) }}"
+                            onsubmit="return confirm('Yakin ingin menghapus project ini?');"
+                        >
+                            <button type="submit" class="delete">
+                                Hapus
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                Belum ada project. Silakan tambahkan project baru.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

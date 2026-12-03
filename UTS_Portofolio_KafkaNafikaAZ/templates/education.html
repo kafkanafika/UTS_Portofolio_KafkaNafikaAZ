@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Education | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8faff;
+            color: #465064;
+            line-height: 1.6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #d477a0;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #7d8799;
+            margin-bottom: 12px;
+        }
+
+        .back {
+            color: #83a9d8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(70, 80, 100, 0.07);
+        }
+
+        h2 {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3ee;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #83a9d8;
+        }
+
+        button, .button {
+            display: inline-block;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .save {
+            background: #d477a0;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .edit {
+            background: #83a9d8;
+            color: white;
+        }
+
+        .delete {
+            background: #e58b9b;
+            color: white;
+        }
+
+        .cancel {
+            color: #7d8799;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+
+        .education-item {
+            border: 1px solid #e7ebf2;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .education-item h3 {
+            color: #d477a0;
+            margin-bottom: 7px;
+        }
+
+        .education-item p {
+            margin-bottom: 5px;
+        }
+
+        .period {
+            color: #83a9d8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .message {
+            background: #edf6ff;
+            color: #465064;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #7d8799;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>Kelola Education</h1>
+
+        <p class="subtitle">
+            Tambah dan atur riwayat pendidikan kamu.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Kembali ke Dashboard
+        </a>
+    </header>
+
+
+    <!-- NOTIFIKASI -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- FORM EDUCATION -->
+    <div class="card">
+
+        <h2>
+            {% if edit_mode %}
+                Edit Pendidikan
+            {% else %}
+                Tambah Pendidikan
+            {% endif %}
+        </h2>
+
+        <form
+            method="POST"
+            action="{% if edit_mode %}{{ url_for('edit_education', education_index=education_index) }}{% else %}{{ url_for('add_education') }}{% endif %}"
+        >
+
+            <label for="institution">
+                Nama Institusi
+            </label>
+
+            <input
+                type="text"
+                id="institution"
+                name="institution"
+                value="{{ edit_education.institution if edit_mode else '' }}"
+                placeholder="Contoh: Universitas Nahdlatul Ulama Yogyakarta"
+                required
+            >
+
+            <label for="degree">
+                Jenjang / Program Studi
+            </label>
+
+            <input
+                type="text"
+                id="degree"
+                name="degree"
+                value="{{ edit_education.degree if edit_mode else '' }}"
+                placeholder="Contoh: S1 Informatika"
+                required
+            >
+
+            <label for="period">
+                Periode Pendidikan
+            </label>
+
+            <input
+                type="text"
+                id="period"
+                name="period"
+                value="{{ edit_education.period if edit_mode else '' }}"
+                placeholder="Contoh: 2025 - Sekarang"
+                required
+            >
+
+            <button type="submit" class="save">
+                {% if edit_mode %}
+                    Simpan Perubahan
+                {% else %}
+                    Tambahkan Pendidikan
+                {% endif %}
+            </button>
+
+            {% if edit_mode %}
+                <a
+                    href="{{ url_for('manage_education') }}"
+                    class="cancel"
+                >
+                    Batal
+                </a>
+            {% endif %}
+
+        </form>
+
+    </div>
+
+
+    <!-- DAFTAR EDUCATION -->
+    <div class="card">
+
+        <h2>Riwayat Pendidikan</h2>
+
+        {% if data.education %}
+
+            {% for education in data.education %}
+
+                <div class="education-item">
+
+                    <h3>{{ education.institution }}</h3>
+
+                    <p>{{ education.degree }}</p>
+
+                    <div class="period">
+                        {{ education.period }}
+                    </div>
+
+                    <div class="actions">
+
+                        <a
+                            href="{{ url_for('edit_education', education_index=loop.index0) }}"
+                            class="button edit"
+                        >
+                            Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_education', education_index=loop.index0) }}"
+                            onsubmit="return confirm('Yakin ingin menghapus data pendidikan ini?');"
+                        >
+                            <button type="submit" class="delete">
+                                Hapus
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                Belum ada data pendidikan.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
